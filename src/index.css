@@ -1,0 +1,30 @@
+/* Reset și variabile */
+:root {
+  --bg-color: #050505;       /* Negru profund */
+  --card-bg: #111111;        /* Negru deschis pentru carduri */
+  --primary: #0070f3;        /* Albastru electric */
+  --accent: #00d4ff;         /* Cyan pentru accente */
+  --text-main: #ffffff;      /* Alb */
+  --text-sec: #888888;       /* Gri pentru text secundar */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif; /* Sau un font modern ca Roboto/Montserrat */
+  overflow-x: hidden;
+}
+
+/* Scrollbar customizat să arate futurist */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}

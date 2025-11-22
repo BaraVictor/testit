@@ -1,0 +1,11 @@
+.footer { background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.25)); color:var(--muted); padding: 2.4rem 0 4rem; border-top: 1px solid rgba(255,255,255,0.03); }
+.footer-grid { display:grid; grid-template-columns:1fr; gap:1.2rem; align-items:start; }
+.footer-col h4 { color:var(--white); margin-bottom: .6rem; }
+.footer-brand { font-weight:800; color:var(--accent); font-size:1.2rem; margin-bottom:.6rem; }
+.socials { display:flex; gap:.6rem; margin-top:.4rem; }
+.social { color: var(--accent); background: rgba(0,191,255,0.04); padding:.35rem .6rem; border-radius:8px; transition: transform .2s; }
+.social:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+
+@media(min-width: 880px){
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+}

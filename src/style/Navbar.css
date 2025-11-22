@@ -1,0 +1,94 @@
+.nav-root {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.15));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+
+.brand {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  color: var(--white);
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--accent), rgba(0,0,0,0.2));
+  border-radius: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:var(--dark);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  transform: rotate(-8deg);
+}
+
+.brand-text .school {
+  font-weight:700;
+  font-size:0.95rem;
+  color:var(--muted);
+  letter-spacing:0.2px;
+}
+.brand-text .meta {
+  font-size:0.78rem;
+  opacity:0.75;
+  margin-top:2px;
+}
+
+/* nav links */
+.nav-links ul {
+  list-style:none;
+  display:flex;
+  gap:1rem;
+  align-items:center;
+}
+.nav-links li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .25s ease;
+}
+.nav-links li:hover {
+  transform: translateY(-3px);
+  color: var(--accent);
+  background: rgba(0,191,255,0.06);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* hamburger for small screens */
+.hamburger {
+  display:none;
+  width:40px; height:36px; background:transparent; border:none; cursor:pointer;
+  position: relative;
+}
+.hamburger span{
+  display:block;
+  height:3px;
+  background:var(--muted);
+  margin:6px 0;
+  border-radius:2px;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.hamburger.open span:nth-child(1){ transform: translateY(9px) rotate(45deg); background:var(--accent); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform: translateY(-9px) rotate(-45deg); background:var(--accent); }
+
+@media (max-width: 880px) {
+  .nav-links { position: absolute; right: 1rem; top: 100%; background: linear-gradient(180deg, rgba(7,20,40,0.95), rgba(0,0,0,0.95)); padding: 1rem; border-radius: 12px; display:none; }
+  .nav-links.open { display:block; }
+  .nav-links ul { flex-direction: column; gap:0.6rem; }
+  .hamburger { display:block; color:var(--muted); }
+}

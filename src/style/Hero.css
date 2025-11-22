@@ -1,0 +1,88 @@
+.hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 2.5rem 0;
+}
+
+/* background with subtle parallax effect via background-attachment on desktop */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.06);
+  filter: saturate(.95) contrast(.9) brightness(.55);
+  z-index: 0;
+  will-change: transform;
+}
+
+/* overlay glass */
+.hero::after {
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.45));
+  z-index:1;
+}
+
+/* container content */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* left */
+.hero-left { color: var(--white); padding: 1rem; }
+.hero-title {
+  font-size: 2.3rem;
+  color: var(--white);
+  line-height:1.02;
+  margin-bottom: 0.8rem;
+  font-weight:800;
+}
+.hero-title span {
+  background: linear-gradient(90deg, var(--accent), #9b59ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: hue 6s linear infinite;
+}
+@keyframes hue {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-sub { color: var(--muted); font-size: 1.03rem; margin-bottom: 1rem; }
+
+/* CTA */
+.btn { padding: .7rem 1rem; border-radius:10px; border: none; cursor:pointer; font-weight:700; }
+.btn.primary { background: linear-gradient(90deg,var(--accent), #38b3ff); color:var(--dark); margin-right: .6rem; box-shadow: 0 10px 25px rgba(0,191,255,0.08); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.06); }
+
+/* right card with small infos */
+.hero-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 1.2rem;
+  border-radius: 12px;
+  color: var(--muted);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* info row */
+.info { padding: .6rem 0; font-weight:600; color:var(--muted); }
+.info strong { color: var(--white); margin-right: .45rem; }
+
+/* responsive */
+@media (max-width: 980px) {
+  .hero-container { grid-template-columns: 1fr; }
+  .hero-card { margin-top: 1rem; max-width: 520px; }
+  .hero { min-height: 640px; padding: 3rem 0; }
+}
